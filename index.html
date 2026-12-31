@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>xQc Vibe Coding — Les 5 Montages</title>
+  <meta name="description" content="Les 5 montages xQc Vibe Coding en streaming direct HD + téléchargement." />
+  <meta property="og:title" content="xQc Vibe Coding — Les 5 Montages" />
+  <meta property="og:description" content="5 edits HD en lecture directe (Out of Tokens, Slop Prompts, Let Claude Cook, Swarm Edit, Interstellar)." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="posters/og.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <style>
+    :root {
+      --bg: #07080c;
+      --panel: #10131c;
+      --panel-hover: #161b28;
+      --border: rgba(255, 255, 255, 0.09);
+      --border-active: #38bdf8;
+      --accent: #38bdf8;
+      --accent-2: #a855f7;
+      --accent-green: #22c55e;
+      --text: #f3f6fc;
+      --muted: #94a3b8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background:
+        radial-gradient(900px 420px at 15% -10%, rgba(56, 189, 248, 0.14), transparent 60%),
+        radial-gradient(850px 420px at 88% -5%, rgba(168, 85, 247, 0.14), transparent 60%),
+        var(--bg);
+      color: var(--text);
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      min-height: 100vh;
+      line-height: 1.45;
+      padding-bottom: 48px;
+    }
+
+    .wrap {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 24px 18px;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 20px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .badge-pulse {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: var(--accent-green);
+      box-shadow: 0 0 14px var(--accent-green);
+      flex-shrink: 0;
+    }
+
+    h1 {
+      font-size: clamp(1.18rem, 2.4vw, 1.55rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .sub {
+      color: var(--muted);
+      font-size: 0.86rem;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--panel);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 8px 13px;
+      border-radius: 9px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+      user-select: none;
+    }
+
+    .btn:hover {
+      background: var(--panel-hover);
+      border-color: rgba(255, 255, 255, 0.22);
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn.primary {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.2), rgba(168, 85, 247, 0.2));
+      border-color: rgba(56, 189, 248, 0.45);
+    }
+
+    .btn.active-toggle {
+      border-color: rgba(34, 197, 94, 0.55);
+      color: #bbf7d0;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 360px;
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (max-width: 960px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .stage-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.55);
+    }
+
+    .video-box {
+      position: relative;
+      width: 100%;
+      background: #000;
+      aspect-ratio: 16 / 9;
+      max-height: 74vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .video-box.portrait {
+      aspect-ratio: 16 / 10;
+    }
+
+    @media (max-width: 640px) {
+      .video-box.portrait {
+        aspect-ratio: 9 / 14;
+        max-height: 76vh;
+      }
+    }
+
+    video {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      outline: none;
+      background: #000;
+    }
+
+    .stage-meta {
+      padding: 16px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    .now-title {
+      font-size: 1.08rem;
+      font-weight: 700;
+      margin-bottom: 3px;
+    }
+
+    .now-sub {
+      color: var(--muted);
+      font-size: 0.83rem;
+    }
+
+    .stage-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .playlist {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .playlist-hdr {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      padding: 0 4px 4px;
+    }
+
+    .clip-item {
+      display: grid;
+      grid-template-columns: 112px minmax(0, 1fr);
+      gap: 12px;
+      padding: 9px;
+      border-radius: 12px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
+      align-items: center;
+    }
+
+    .clip-item:hover {
+      background: var(--panel-hover);
+      border-color: rgba(255, 255, 255, 0.2);
+      transform: translateX(2px);
+    }
+
+    .clip-item.active {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.13), rgba(168, 85, 247, 0.11));
+      border-color: var(--border-active);
+      box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.25);
+    }
+
+    .thumb-wrap {
+      position: relative;
+      width: 112px;
+      height: 64px;
+      border-radius: 8px;
+      overflow: hidden;
+      background: #050608;
+      flex-shrink: 0;
+    }
+
+    .thumb-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .thumb-dur {
+      position: absolute;
+      right: 5px;
+      bottom: 4px;
+      background: rgba(0, 0, 0, 0.82);
+      color: #f8fafc;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+
+    .thumb-idx {
+      position: absolute;
+      left: 5px;
+      top: 4px;
+      background: rgba(15, 23, 42, 0.86);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #7dd3fc;
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+
+    .clip-info {
+      min-width: 0;
+    }
+
+    .clip-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 4px;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .clip-tags {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .pill {
+      background: rgba(255, 255, 255, 0.06);
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-weight: 600;
+    }
+
+    .kbd-hint {
+      margin-top: 16px;
+      color: var(--muted);
+      font-size: 0.78rem;
+      text-align: center;
+    }
+
+    kbd {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 4px;
+      padding: 1px 5px;
+      font-size: 0.73rem;
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #0f172a;
+      border: 1px solid rgba(56, 189, 248, 0.5);
+      color: #e0f2fe;
+      padding: 10px 15px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+      opacity: 0;
+      transform: translateY(8px);
+      pointer-events: none;
+      transition: opacity 0.18s ease, transform 0.18s ease;
+      z-index: 50;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <span class="badge-pulse"></span>
+        <div>
+          <h1>xQc Vibe Coding — Les 5 Montages</h1>
+          <div class="sub">Streaming direct HD (sans recompression) · Lecture enchaînée ou téléchargement MP4</div>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button id="btnAutoNext" class="btn active-toggle" type="button" title="Enchaîner automatiquement les 5 montages">
+          ⟳ Enchaîner : ON
+        </button>
+        <button id="btnShareLink" class="btn primary" type="button">
+          🔗 Copier le lien
+        </button>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="stage-card">
+        <div id="videoBox" class="video-box">
+          <video id="player" controls playsinline preload="metadata"></video>
+        </div>
+        <div class="stage-meta">
+          <div>
+            <div id="nowTitle" class="now-title">Chargement…</div>
+            <div id="nowSub" class="now-sub"></div>
+          </div>
+          <div class="stage-controls">
+            <button id="btnPrev" class="btn" type="button">◀ Préc.</button>
+            <button id="btnNext" class="btn" type="button">Suiv. ▶</button>
+            <a id="btnDownload" class="btn primary" href="#" download>⬇ Télécharger MP4</a>
+          </div>
+        </div>
+      </section>
+
+      <aside class="playlist">
+        <div class="playlist-hdr">
+          <span>Playlist (5 montages)</span>
+          <span id="counterLbl">1 / 5</span>
+        </div>
+        <div id="playlistItems" style="display:flex;flex-direction:column;gap:10px;"></div>
+      </aside>
+    </main>
+
+    <div class="kbd-hint">
+      Raccourcis : <kbd>1</kbd>–<kbd>5</kbd> choisir un montage · <kbd>N</kbd>/<kbd>P</kbd> suivant/précédent · <kbd>F</kbd> plein écran
+    </div>
+  </div>
+
+  <div id="toast" class="toast">Lien copié !</div>
+
+  <script>
+    const CLIPS = [
+      {
+        id: 1,
+        title: "Until We're Out of Tokens ($322,679)",
+        quote: "« Keep going until we're completely out of tokens »",
+        tag: "1080p · Motion Edit",
+        duration: "0:30",
+        mb: "38.6 Mo",
+        portrait: false,
+        video: "videos/01_out_of_tokens.mp4",
+        poster: "posters/01_out_of_tokens.jpg",
+        filename: "xQc_01_Until_Were_Out_Of_Tokens.mp4"
+      },
+      {
+        id: 2,
+        title: "My Job Is To Write Slop Prompts",
+        quote: "« More agents, more code, more tokens! »",
+        tag: "9:16 · Hype Edit",
+        duration: "0:32",
+        mb: "41.3 Mo",
+        portrait: true,
+        video: "videos/02_write_slop_prompts.mp4",
+        poster: "posters/02_write_slop_prompts.jpg",
+        filename: "xQc_02_My_Job_Is_To_Write_Slop_Prompts.mp4"
+      },
+      {
+        id: 3,
+        title: "Let Claude Cook (Credit Card Maxed)",
+        quote: "« Swarm the f*ck out of this. Credit card is already maxed out. »",
+        tag: "1440×1080 · Vibe Edit",
+        duration: "0:29",
+        mb: "18.8 Mo",
+        portrait: false,
+        video: "videos/03_let_claude_cook.mp4",
+        poster: "posters/03_let_claude_cook.jpg",
+        filename: "xQc_03_Let_Claude_Cook.mp4"
+      },
+      {
+        id: 4,
+        title: "By Me, By We — Swarm Edit",
+        quote: "« Multi-agent motion graphics edit »",
+        tag: "1080p · Motion Edit",
+        duration: "0:30",
+        mb: "37.5 Mo",
+        portrait: false,
+        video: "videos/04_by_me_by_we.mp4",
+        poster: "posters/04_by_me_by_we.jpg",
+        filename: "xQc_04_By_Me_By_We_Swarm_Edit.mp4"
+      },
+      {
+        id: 5,
+        title: "Interstellar, But Cooper's Son Is xQc Vibe Coding",
+        quote: "« Cooper pleure devant la session de vibe coding »",
+        tag: "Cinema Edit · 41s",
+        duration: "0:41",
+        mb: "2.8 Mo",
+        portrait: false,
+        video: "videos/05_interstellar_xqc.mp4",
+        poster: "posters/05_interstellar_xqc.jpg",
+        filename: "xQc_05_Interstellar_Vibe_Coding.mp4"
+      }
+    ];
+
+    let currentIdx = 0;
+    let autoNext = true;
+
+    const player = document.getElementById("player");
+    const videoBox = document.getElementById("videoBox");
+    const nowTitle = document.getElementById("nowTitle");
+    const nowSub = document.getElementById("nowSub");
+    const btnDownload = document.getElementById("btnDownload");
+    const btnPrev = document.getElementById("btnPrev");
+    const btnNext = document.getElementById("btnNext");
+    const btnAutoNext = document.getElementById("btnAutoNext");
+    const btnShareLink = document.getElementById("btnShareLink");
+    const counterLbl = document.getElementById("counterLbl");
+    const playlistEl = document.getElementById("playlistItems");
+    const toastEl = document.getElementById("toast");
+
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add("show");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => toastEl.classList.remove("show"), 2000);
+    }
+
+    function renderPlaylist() {
+      playlistEl.innerHTML = "";
+      CLIPS.forEach((c, idx) => {
+        const card = document.createElement("div");
+        card.className = "clip-item" + (idx === currentIdx ? " active" : "");
+        card.onclick = () => selectClip(idx, true);
+        card.innerHTML = `
+          <div class="thumb-wrap">
+            <img src="${c.poster}" alt="${c.title}" loading="lazy" />
+            <span class="thumb-idx">#${c.id}</span>
+            <span class="thumb-dur">${c.duration}</span>
+          </div>
+          <div class="clip-info">
+            <div class="clip-title">${c.title}</div>
+            <div class="clip-tags">
+              <span class="pill">${c.tag}</span>
+              <span>${c.mb}</span>
+            </div>
+          </div>
+        `;
+        playlistEl.appendChild(card);
+      });
+    }
+
+    function selectClip(idx, autoplay) {
+      currentIdx = (idx + CLIPS.length) % CLIPS.length;
+      const c = CLIPS[currentIdx];
+      videoBox.classList.toggle("portrait", Boolean(c.portrait));
+      player.poster = c.poster;
+      player.src = c.video;
+      nowTitle.textContent = `#${c.id} — ${c.title}`;
+      nowSub.textContent = `${c.quote}  ·  ${c.tag} (${c.mb})`;
+      btnDownload.href = c.video;
+      btnDownload.setAttribute("download", c.filename);
+      counterLbl.textContent = `${currentIdx + 1} / ${CLIPS.length}`;
+      history.replaceState(null, "", `#v${c.id}`);
+      renderPlaylist();
+      if (autoplay) {
+        player.play().catch(() => {});
+      }
+    }
+
+    player.addEventListener("ended", () => {
+      if (autoNext) {
+        selectClip(currentIdx + 1, true);
+      }
+    });
+
+    const savedVol = localStorage.getItem("xqc_vault_vol");
+    if (savedVol !== null) {
+      const v = parseFloat(savedVol);
+      if (!Number.isNaN(v)) player.volume = Math.min(1, Math.max(0, v));
+    }
+    player.addEventListener("volumechange", () => {
+      localStorage.setItem("xqc_vault_vol", String(player.volume));
+    });
+
+    btnPrev.onclick = () => selectClip(currentIdx - 1, true);
+    btnNext.onclick = () => selectClip(currentIdx + 1, true);
+
+    btnAutoNext.onclick = () => {
+      autoNext = !autoNext;
+      btnAutoNext.textContent = `⟳ Enchaîner : ${autoNext ? "ON" : "OFF"}`;
+      btnAutoNext.classList.toggle("active-toggle", autoNext);
+    };
+
+    btnShareLink.onclick = async () => {
+      const url = window.location.href;
+      try {
+        await navigator.clipboard.writeText(url);
+        showToast("Lien copié dans le presse-papiers !");
+      } catch {
+        showToast(url);
+      }
+    };
+
+    window.addEventListener("keydown", (e) => {
+      if (e.target && ["INPUT", "TEXTAREA"].includes(e.target.tagName)) return;
+      if (e.key >= "1" && e.key <= "5") {
+        selectClip(parseInt(e.key, 10) - 1, true);
+      } else if (e.key === "n" || e.key === "N") {
+        selectClip(currentIdx + 1, true);
+      } else if (e.key === "p" || e.key === "P") {
+        selectClip(currentIdx - 1, true);
+      } else if (e.key === "f" || e.key === "F") {
+        if (document.fullscreenElement) document.exitFullscreen();
+        else player.requestFullscreen?.();
+      }
+    });
+
+    // Deep-link `#v1`..`#v5` support
+    const m = (window.location.hash || "").match(/^#v([1-5])$/);
+    selectClip(m ? parseInt(m[1], 10) - 1 : 0, false);
+  </script>
+</body>
+</html>
